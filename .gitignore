@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+resume_screening.db
+uploads/*
+!uploads/.gitkeep

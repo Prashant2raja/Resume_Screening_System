@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Resume Screening System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Recruiter dashboard</p>
+          <h1>AI Resume Screening System</h1>
+        </div>
+        <div class="summary">
+          <span id="candidateCount">0</span>
+          <small>candidates ranked</small>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="screeningForm" class="panel upload-panel">
+          <label for="jobDescription">Job description</label>
+          <textarea id="jobDescription" name="job_description" rows="7" required placeholder="Looking for Java developer with Spring Boot, MySQL, REST API, AWS knowledge."></textarea>
+
+          <label for="resumes">Upload resumes</label>
+          <input id="resumes" name="resumes" type="file" accept=".pdf,.docx" multiple required>
+
+          <button type="submit" id="submitButton">Screen resumes</button>
+          <p id="statusMessage" class="status"></p>
+        </form>
+
+        <section class="panel filters-panel">
+          <div>
+            <label for="scoreFilter">Minimum score</label>
+            <input id="scoreFilter" type="number" min="0" max="100" placeholder="70">
+          </div>
+          <div>
+            <label for="skillFilter">Skill filter</label>
+            <input id="skillFilter" type="text" placeholder="Java">
+          </div>
+          <button id="applyFilters" type="button">Apply filters</button>
+        </section>
+      </section>
+
+      <section class="results-section">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidate</th>
+                <th>Match</th>
+                <th>Skills</th>
+                <th>Missing skills</th>
+                <th>Resume</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="candidateTable"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state">Upload resumes with a job description to see ranked candidates.</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
